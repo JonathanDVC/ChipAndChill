@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chip & Chill Snack | Menú y Pedidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --naranja: #e67e22;
+      --naranja-oscuro: #c85a17;
+      --amarillo: #ffe64d;
+      --amarillo-suave: #fff6b3;
+      --rojo-snack: #d63626;
+      --crema: #fffaf2;
+      --tarjeta: #ffffff;
+      --texto: #231914;
+      --texto-suave: #5f4c42;
+      --borde: #f0dcc4;
+      --sombra: 0 12px 30px rgba(35, 25, 20, 0.08);
+      --radio: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--crema);
+      background-image: radial-gradient(circle at 12% 10%, rgba(255, 230, 77, 0.25), transparent 32%),
+                        radial-gradient(circle at 90% 18%, rgba(230, 126, 34, 0.14), transparent 36%);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+
+    /* Barra superior */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 250, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--borde);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--texto);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .brand-mini img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--naranja);
+    }
+
+    .brand-mini span em {
+      font-style: normal;
+      color: var(--rojo-snack);
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--texto);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid var(--borde);
+      transition: all 0.2s ease;
+    }
+
+    .nav-pills a:hover {
+      background: var(--amarillo);
+      border-color: var(--naranja);
+      transform: translateY(-1px);
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--rojo-snack), var(--naranja-oscuro));
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(214, 54, 38, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(214, 54, 38, 0.36);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1140px;
+      margin: 28px auto 12px;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #fff5d6 0%, #ffe3a3 55%, #ffd28a 100%);
+      border: 3px solid var(--naranja);
+      border-radius: 28px;
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--sombra);
+    }
+
+    .hero-logo-box {
+      background: #ffffff;
+      border-radius: 50%;
+      width: 230px;
+      height: 230px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      border: 4px solid var(--naranja);
+      box-shadow: 0 10px 24px rgba(200, 90, 23, 0.2);
+    }
+
+    .hero-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--rojo-snack);
+      color: var(--amarillo);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .hero-content h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      line-height: 1.08;
+      color: var(--texto);
+      margin-bottom: 12px;
+    }
+
+    .hero-content h1 span {
+      color: var(--naranja-oscuro);
+    }
+
+    .hero-content p {
+      font-size: 1.05rem;
+      color: var(--texto-suave);
+      max-width: 580px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-menu {
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--texto);
+      background: #ffffff;
+      border: 2px solid var(--texto);
+      padding: 10px 20px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-menu:hover {
+      background: var(--texto);
+      color: var(--amarillo);
+    }
+
+    /* Contenedor principal del menú */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .menu-section {
+      margin-top: 44px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px dashed var(--naranja);
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.85rem;
+      color: var(--texto);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag-count {
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--amarillo);
+      color: var(--texto);
+      border: 1.5px solid var(--naranja);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .grid-menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .item-card {
+      background: var(--tarjeta);
+      border: 2px solid var(--borde);
+      border-radius: var(--radio);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(35, 25, 20, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .item-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--naranja);
+      box-shadow: var(--sombra);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--texto);
+    }
+
+    .precio {
+      flex-shrink: 0;
+      background: var(--amarillo);
+      color: var(--texto);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--naranja);
+    }
+
+    .item-desc {
+      font-size: 0.92rem;
+      color: var(--texto-suave);
+    }
+
+    .sub-precios {
+      margin-top: 8px;
+      background: var(--crema);
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--borde);
+      font-size: 0.9rem;
+    }
+
+    .sub-precios li {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      border-bottom: 1px dotted #e4cdb3;
+    }
+
+    .sub-precios li:last-child {
+      border-bottom: none;
+    }
+
+    .sub-precios strong {
+      color: var(--naranja-oscuro);
+    }
+
+    .combo-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: #fff0e5;
+      color: var(--rojo-snack);
+      border: 1.5px solid #f7b89c;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .sabores-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .sabor-chip {
+      background: var(--crema);
+      border: 1px solid var(--borde);
+      color: var(--texto);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Banner de pedido para recoger */
+    .pedido-banner {
+      margin-top: 52px;
+      background: linear-gradient(135deg, var(--texto) 0%, #3b281e 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      border: 3px solid var(--naranja);
+      box-shadow: var(--sombra);
+    }
+
+    .pedido-banner h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.75rem;
+      color: var(--amarillo);
+      margin-bottom: 6px;
+    }
+
+    .pedido-banner p {
+      color: #f3e6da;
+      max-width: 600px;
+    }
+
+    .telefono-big {
+      display: block;
+      margin-top: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 36px;
+      color: var(--texto-suave);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 780px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 28px 20px;
+      }
+
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-logo-box {
+        width: 185px;
+        height: 185px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado y navegación -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#inicio" class="brand-mini">
+        <img src="Logo Chip&Chill Topaz (1).png" alt="Logo Chip & Chill Snack" />
+        <span>Chip <em>&</em> Chill Snack</span>
+      </a>
+
+      <nav class="nav-pills" aria-label="Secciones del menú">
+        <a href="#para-comer">Para comer</a>
+        <a href="#botanita">Una botanita</a>
+        <a href="#fruta">Con fruta</a>
+        <a href="#bebidas">Bebidas</a>
+        <a href="#dulces">Gomitas y dulces</a>
+      </nav>
+
+      <a class="btn-wa" href="https://wa.me/528444613653?text=Hola%20Chip%20%26%20Chill%20Snack%2C%20quiero%20hacer%20un%20pedido%20para%20recoger." target="_blank" rel="noopener noreferrer">
+        Pedir para recoger
+      </a>
+    </div>
+  </header>
+
+  <!-- Portada principal -->
+  <section id="inicio" class="hero">
+    <div class="hero-card">
+      <div class="hero-logo-box">
+        <img src="Logo Chip&Chill Topaz (1).png" alt="Mascota y logotipo de Chip & Chill Snack" />
+      </div>
+
+      <div class="hero-content">
+        <span class="badge">Antojos • Snacks • Combos</span>
+        <h1>Bienvenido a <span>Chip & Chill</span> Snack</h1>
+        <p>
+          Pide tus antojos favoritos listos para recoger: hot dogs de res, croissants, paninis,
+          botanas preparadas, fruta fresca, dulces y bebidas bien frías.
+        </p>
+        <div class="hero-actions">
+          <a href="#para-comer" class="btn-wa">Ver menú completo</a>
+          <a href="#pedido-recoger" class="btn-menu">WhatsApp (844) 461 3653</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido del menú -->
+  <main class="container">
+
+    <!-- 1. PARA COMER -->
+    <section id="para-comer" class="menu-section">
+      <div class="section-header">
+        <h2>🌭 Para comer</h2>
+        <span class="tag-count">6 opciones</span>
+      </div>
+
+      <div class="grid-menu">
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Hot Dog salchicha de res*</h3>
+            </div>
+            <ul class="sub-precios">
+              <li><span>Mediano</span> <strong>$45</strong></li>
+              <li><span>Jumbo</span> <strong>$58</strong></li>
+            </ul>
+            <div class="combo-pill">Hazlo combo (papas + refresco ó agua): Mediano $65 • Jumbo $78</div>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Croissant de jamón y queso</h3>
+              <span class="precio">$35</span>
+            </div>
+            <p class="item-desc">Suave croissant relleno de jamón y queso, ideal para cualquier hora.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Orden de papas a la francesa</h3>
+              <span class="precio">$45</span>
+            </div>
+            <p class="item-desc">Papas doradas y crujientes. Incluye queso amarillo.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Panini jamón ó choriqueso c/ ensalada</h3>
+              <span class="precio">$65</span>
+            </div>
+            <p class="item-desc">Panini calientito a elegir entre jamón o choriqueso, acompañado de ensalada.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Orden de 3 tostadas frijoles c/ queso</h3>
+              <span class="precio">$35</span>
+            </div>
+            <p class="item-desc">Tres tostadas crujientes con frijoles y queso.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Ensalada de pollo c/ mayonesa</h3>
+              <span class="precio">$50</span>
+            </div>
+            <p class="item-desc">Fresca ensalada de pollo con mayonesa. Incluye galletas.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. UNA BOTANITA -->
+    <section id="botanita" class="menu-section">
+      <div class="section-header">
+        <h2>🌶️ Una botanita...</h2>
+        <span class="tag-count">5 opciones</span>
+      </div>
+
+      <div class="grid-menu">
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Papas preparadas</h3>
+              <span class="precio">$50</span>
+            </div>
+            <p class="item-desc">Botana preparada al estilo de la casa.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Nachos en charola</h3>
+              <span class="precio">$40</span>
+            </div>
+            <p class="item-desc">Servidos en charola listos para botanear.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Elote en vaso</h3>
+              <span class="precio">$35</span>
+            </div>
+            <p class="item-desc">Clásico elote en vaso para disfrutar a tu gusto.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Sabritas</h3>
+              <span class="precio">$25</span>
+            </div>
+            <p class="item-desc">Con crema y salsa.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Bolsa de chicharrones, tostileo, chetos y papa natural</h3>
+              <span class="precio">$25</span>
+            </div>
+            <p class="item-desc">Puede llevar crema, salsa y/ó limón.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Sopa Nissin</h3>
+              <span class="precio">$30</span>
+            </div>
+            <p class="item-desc">Incluye salsa y limón.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Bote loco de papas</h3>
+              <span class="precio">$35</span>
+            </div>
+            <p class="item-desc">Con salsa maggi, salsa inglesa, salsa picante y limón.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Bolsa de cacahuates</h3>
+              <span class="precio">$20</span>
+            </div>
+            <p class="item-desc">Puede llevar crema, salsa y/ó limón.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. ALGO CON FRUTA -->
+    <section id="fruta" class="menu-section">
+      <div class="section-header">
+        <h2>🍓 ¿Algo con fruta?</h2>
+        <span class="tag-count">3 opciones</span>
+      </div>
+
+      <div class="grid-menu">
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Charola de fruta del día</h3>
+              <span class="precio">$35</span>
+            </div>
+            <p class="item-desc">Puedes agregarle chilito y chamoy.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Vaso de yogurt con fruta 12 oz</h3>
+              <span class="precio">$35</span>
+            </div>
+            <p class="item-desc">Incluye granola y miel.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Fresas con crema 9 oz</h3>
+              <span class="precio">$45</span>
+            </div>
+            <p class="item-desc">Dulce y cremosa porción de fresas con crema.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. BEBIDAS -->
+    <section id="bebidas" class="menu-section">
+      <div class="section-header">
+        <h2>🥤 Bebidas</h2>
+        <span class="tag-count">5 opciones</span>
+      </div>
+
+      <div class="grid-menu">
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Agua embotellada 500 ml</h3>
+              <span class="precio">$10</span>
+            </div>
+            <p class="item-desc">Refrescante y lista para acompañar tu pedido.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Agua embotellada 1 L</h3>
+              <span class="precio">$15</span>
+            </div>
+            <p class="item-desc">Presentación de un litro.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Refresco de sabor 400 ml</h3>
+              <span class="precio">$18</span>
+            </div>
+            <div class="sabores-list">
+              <span class="sabor-chip">7 Up</span>
+              <span class="sabor-chip">Manzanita</span>
+              <span class="sabor-chip">Mirinda</span>
+              <span class="sabor-chip">Squirt</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Refresco Pepsi 400 ml</h3>
+              <span class="precio">$18</span>
+            </div>
+            <p class="item-desc">Bien fría en presentación de 400 ml.</p>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Arizona 460 ml</h3>
+              <span class="precio">$25</span>
+            </div>
+            <p class="item-desc">Bebida fría de 460 ml.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. GOMITAS Y DULCES -->
+    <section id="dulces" class="menu-section">
+      <div class="section-header">
+        <h2>🍬 Gomitas y dulces</h2>
+        <span class="tag-count">1 opción</span>
+      </div>
+
+      <div class="grid-menu">
+        <article class="item-card">
+          <div>
+            <div class="item-top">
+              <h3 class="item-title">Variedad de bolsas de gomitas y dulces</h3>
+              <span class="precio">$20</span>
+            </div>
+            <p class="item-desc">Elige tus gomitas y dulces favoritos por bolsa.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Llamado a la acción de pedido para recoger -->
+    <section id="pedido-recoger" class="pedido-banner">
+      <div>
+        <h3>Haz tu pedido para sólo recoger</h3>
+        <p>
+          Manda tu orden por WhatsApp y ten listos tus snacks y bebidas al llegar.
+        </p>
+        <span class="telefono-big">(844) 461 3653</span>
+      </div>
+
+      <a class="btn-wa" href="https://wa.me/528444613653?text=Hola%20Chip%20%26%20Chill%20Snack%2C%20me%20gustar%C3%ADa%20hacer%20un%20pedido%20para%20recoger." target="_blank" rel="noopener noreferrer">
+        Enviar mensaje por WhatsApp
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Chip & Chill Snack</strong> • Pedidos para recoger al (844) 461 3653</p>
+  </footer>
+
+</body>
+</html>
